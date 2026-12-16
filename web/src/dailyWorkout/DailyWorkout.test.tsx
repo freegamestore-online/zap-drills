@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { useLeaderboard } from "@freegamestore/games";
 import { DailyWorkout } from "./DailyWorkout";
 import { getDrillsForDate } from "./seed";
@@ -112,10 +112,10 @@ describe("DailyWorkout", () => {
 });
 
 describe("leaderboard submission", () => {
-  let submitScore: ReturnType<typeof vi.fn>;
+  let submitScore: Mock<(score: number) => Promise<{ ok: boolean; rank?: number }>>;
 
   beforeEach(() => {
-    submitScore = vi.fn().mockResolvedValue({ ok: true });
+    submitScore = vi.fn<(score: number) => Promise<{ ok: boolean; rank?: number }>>().mockResolvedValue({ ok: true });
     vi.mocked(useLeaderboard).mockReturnValue({
       topScores: [],
       recentScores: [],

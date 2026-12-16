@@ -37,7 +37,7 @@ describe("ScorePop", () => {
     act(() => {
       vi.advanceTimersByTime(SCORE_POP_MS / 2);
     });
-    expect(pop.style.transform).toContain("calc(-50% + -");
+    expect(pop.style.transform).toMatch(/calc\(-50% (\+ -|- )/);
     expect(Number(pop.style.opacity)).toBeLessThan(1);
     expect(onDone).not.toHaveBeenCalled();
 
